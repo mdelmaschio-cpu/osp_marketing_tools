@@ -1,12 +1,8 @@
 """OSP Marketing Tools server implementation."""
 
 import os
-import asyncio
-import json
-from typing import Dict, Any, List
 
 from mcp.server.fastmcp import FastMCP
-from mcp.types import TextContent
 
 def get_logger(name: str):
     import logging
@@ -62,7 +58,7 @@ async def get_writing_guide() -> dict:
     except FileNotFoundError:
         return {
             "success": False,
-            "error": "Required file 'writing-llm.md' not found in script directory"
+            "error": "Required file 'guide-llm.md' not found in script directory"
         }   
 
 @mcp.tool()
